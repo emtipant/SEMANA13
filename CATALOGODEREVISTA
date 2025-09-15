@@ -1,0 +1,115 @@
+using System;
+using System.Collections.Generic;
+
+namespace CatalogoRevistas
+{
+    class Program
+    {
+        // Lista que representa el catálogo de revistas
+        static List<string> catalogo = new List<string>()
+        {
+            "National Geographic",
+            "Science",
+            "Nature",
+            "Time",
+            "Forbes",
+            "Reader's Digest",
+            "Popular Mechanics",
+            "Scientific American",
+            "Harvard Business Review",
+            "PC World"
+        };
+
+        static void Main(string[] args)
+        {
+            int opcion;
+
+            // Bucle principal del menú
+            do
+            {
+                Console.Clear();
+                Console.WriteLine("===== CATÁLOGO DE REVISTAS =====");
+                Console.WriteLine("1. Buscar revista por título");
+                Console.WriteLine("2. Mostrar catálogo completo");
+                Console.WriteLine("3. Salir");
+                Console.Write("\nSeleccione una opción: ");
+
+                // Validar entrada numérica
+                if (int.TryParse(Console.ReadLine(), out opcion))
+                {
+                    switch (opcion)
+                    {
+                        case 1:
+                            BuscarRevista();
+                            break;
+                        case 2:
+                            MostrarCatalogo();
+                            break;
+                        case 3:
+                            Console.WriteLine("\nSaliendo del programa...");
+                            break;
+                        default:
+                            Console.WriteLine("\n⚠️ Opción inválida. Intente nuevamente.");
+                            break;
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("\n⚠️ Entrada no válida. Debe ser un número.");
+                }
+
+                Console.WriteLine("\nPresione una tecla para continuar...");
+                Console.ReadKey();
+
+            } while (opcion != 3);
+        }
+
+        /// <summary>
+        /// Solicita un título al usuario y realiza la búsqueda iterativa.
+        /// </summary>
+        static void BuscarRevista()
+        {
+            Console.Write("\nIngrese el título de la revista a buscar: ");
+            string titulo = Console.ReadLine();
+
+            // Se llama al método de búsqueda
+            bool encontrado = BuscarIterativo(titulo);
+
+            // Resultado de la búsqueda
+            if (encontrado)
+                Console.WriteLine($"\n✔️ \"{titulo}\" -> Encontrado.");
+            else
+                Console.WriteLine($"\n❌ \"{titulo}\" -> No encontrado.");
+        }
+
+        /// <summary>
+        /// Método de búsqueda iterativa en el catálogo.
+        /// </summary>
+        /// <param name="titulo">Título de la revista a buscar</param>
+        /// <returns>True si existe, False si no</returns>
+        static bool BuscarIterativo(string titulo)
+        {
+            foreach (string revista in catalogo)
+            {
+                // Comparación ignorando mayúsculas/minúsculas
+                if (revista.Equals(titulo, StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Muestra todos los títulos de revistas en el catálogo.
+        /// </summary>
+        static void MostrarCatalogo()
+        {
+            Console.WriteLine("\n=== LISTA DE REVISTAS ===");
+            foreach (string revista in catalogo)
+            {
+                Console.WriteLine($"- {revista}");
+            }
+        }
+    }
+}
